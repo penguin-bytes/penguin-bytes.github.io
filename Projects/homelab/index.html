@@ -1,0 +1,839 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../..">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Homelab - Portfolio</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-proxmox-server" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Portfolio" class="md-header__button md-logo" aria-label="Portfolio" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Portfolio
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Homelab
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Portfolio" class="md-nav__button md-logo" aria-label="Portfolio" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    Portfolio
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projects
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Homelab
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="." class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Homelab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-proxmox-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Proxmox Server:
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#network-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network Stack
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Network:
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The Network:">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#my-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        My structure:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-idea-behind-the-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The idea behind the structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#proxmox-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proxmox Services
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anisble-and-freeipa-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anisble and FreeIPA workflow
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Anisble and FreeIPA workflow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-are-cloud-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What are cloud images?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-do-ssh-keys-matter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why do SSH keys matter?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-ansible-comes-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where Ansible comes in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#that-is-for-vms-what-about-lxc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        That is for VMs, what about LXC?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-proxmox-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Proxmox Server:
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#network-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network Stack
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Network:
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The Network:">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#my-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        My structure:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-idea-behind-the-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The idea behind the structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#proxmox-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proxmox Services
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anisble-and-freeipa-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anisble and FreeIPA workflow
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Anisble and FreeIPA workflow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-are-cloud-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What are cloud images?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-do-ssh-keys-matter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why do SSH keys matter?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-ansible-comes-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where Ansible comes in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#that-is-for-vms-what-about-lxc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        That is for VMs, what about LXC?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>Homelab</h1>
+
+<p>My homelab! </p>
+<p>I made this homelab as a way to gain more experience with server administration along with just quality of life things.</p>
+<h3 id="the-proxmox-server">The Proxmox Server:</h3>
+<ul>
+<li>It's a basic Dell Optiplex 7070 SFF</li>
+<li>Intel i7-9700 @ 3Ghz</li>
+<li>32GB DDR4 RAM</li>
+<li>integrated graphics</li>
+<li>500GB M.2 NVMe SSD for boot OS</li>
+<li>1TB SSD for VMs and media storage</li>
+<li>1GB connection</li>
+</ul>
+<h3 id="network-stack">Network Stack</h3>
+<p>I got roommates so the network is a bit weird, They are using the ISP router, I gave them my cisco catalyst 3750G 24 port PoE Switch.  So that is connected to their network, but I want my own network, so their switch is connected and cable ran through the house to my room with my own router, in this case it's a TP Link VPN router the ER605. I installed openwrt on it to boost its functionality and performance , as frankly the base firmware was garbo.  From the router it's connected to my own cisco switch, same model, the 3750G but 48 Port instead. This is where rest of my network is connected to. Here is a diagram for a visual </p>
+<pre class="mermaid"><code>graph TD
+    %% Defining vars to be used
+    wan[Internet]
+    r1[ISP Router / Roommate's router]
+    s1[Roommate Cisco L3 Switch]
+    r2[My ER605 router]
+    s2[My Cisco L3 Switch]
+    net1[roommate 192.168.0.0/24 network]
+    net2[My 172.16.0.0/16 Network]
+
+    %% Internet connected to ISP router
+    wan--&gt;r1
+    r1--&gt;s1
+    s1--&gt;net1
+    s1--&gt;r2
+    r2--&gt;s2
+    s2--&gt;net2</code></pre>
+<hr />
+<p>I like the setup I have, the biggest problem I have encountered is the enshittification of consumer routers, namely the Xfinity router, firmware It doesn't have any static NAT ability that I was able to work out, So due to my router being on a whole different subnet, any devices at my roommates network, like their own proxmox server, is unable to connect to anything on my network unless  I port forward on my router and have them connect to my router via the port I gave it. </p>
+<h3 id="the-network">The Network:</h3>
+<p>My network is a 172.16.0.0/16. I have chosen this because I honestly thought it looked cooler than the boring 192.168.X.X,  That and to avoid conflicts when i use my twingate on other networks that use the more common, 10.x. 192.168, etc. </p>
+<h4 id="my-structure">My structure:</h4>
+<ul>
+<li>172.16.V.D</li>
+<li>the V is for VLAN or segment section, examples:<ul>
+<li>1 is for network devices, routers, switches, access points, the gate way is 172.16.1.1</li>
+<li>10 is for important systems, such as my FreeIPA domain, DNS, Proxmox server, </li>
+<li>20 is for security, like my wazuh, twingate VPN, stuff like that. </li>
+<li>30 is for work, my workstation, my coding server, my other desktop</li>
+<li>40 is for public / VPN accessible servers, my minecraft, plex, file server</li>
+<li>50 is for testing random things before I put it into a section, temp stuff that often needs a static IP. </li>
+<li>60 is for my industrial section, my SCADABR, OpenPLC runtime servers, HMIs</li>
+<li>70-90 is unused at this time</li>
+<li>100 is DHCP</li>
+</ul>
+</li>
+<li>D:<ul>
+<li>This is for devices, it increments by 1, so whatever device i put first gets 1, next gets 2. so on and so forth.  Not really any structure beside first come first serve. </li>
+</ul>
+</li>
+</ul>
+<h4 id="the-idea-behind-the-structure">The idea behind the structure</h4>
+<p>I plan to implement VLANs sometime soon so I have everything segmented via what the vlan tag ID would be, 10,20,30, etc. That way when I do implement it, only thing I should have to change would be the gateway and subnet mask to match however big each vlan would be. Another reason I have it this way is so if I am looking at logs and see an IP address, I know what segment it came from with a glance. </p>
+<hr />
+<h2 id="proxmox-services">Proxmox Services</h2>
+<p>I run a few machines on proxmox, here is a list of some noteable ones:</p>
+<ul>
+<li>Minecraft<ul>
+<li>Pretty self explanatory </li>
+<li>This is a VM, I made this before I used LXCs and have yet to migrate to a LXC</li>
+</ul>
+</li>
+<li>Plex / File server<ul>
+<li>I run plex and samba so I can use the network attached storage for my windows using friends and myself. I download media and just upload via the network share. </li>
+<li>Type: VM, as it's also a remnant of my old first servers</li>
+</ul>
+</li>
+<li>Twingate<ul>
+<li>I try to avoid port forwarding when all possible, this is how my friends gain access to my network shares, watch plex with me and play minecraft. </li>
+<li>Type: LXC</li>
+</ul>
+</li>
+<li>Wazuh<ul>
+<li>a little SIEM i installed so i can monitor all of my servers a see if something is up, with all of the exploits as of late, Dec 2026, can't be too careful. Also doubles as experience to use for a job later</li>
+<li>type: LXC, I used a helper script to install it. </li>
+</ul>
+</li>
+<li>WikiJS<ul>
+<li>My internal documentation for my network and devices, It also doubles as a place I take notes and study with</li>
+<li>Type: Full VM, it needed a lot of things installed and a full VM made it easier then dealing with a LXC,</li>
+</ul>
+</li>
+<li>Anisble<ul>
+<li>I got this to automate server configuration. I will talk about this later in more detail </li>
+<li>Type: full VM</li>
+</ul>
+</li>
+<li>FreeIPA<ul>
+<li>Domain Service, uses this to have a single account for all of my devices along with passwordless ssh for enhanced security. </li>
+<li>Type: Full VM</li>
+</ul>
+</li>
+<li>Netbox:<ul>
+<li>A network documentation so I can have better documentation for wel, my network along with having a virtual inventory of my hardware rak</li>
+<li>Type: VM</li>
+</ul>
+</li>
+<li>OpenPLC Runtime<ul>
+<li>A runtime server that runs any PLC code that is pushed to it, It has a MODBUS server enabled and that is how I communicate to it and the SCADA over my network and from my workstation.</li>
+<li>Type: LXC</li>
+</ul>
+</li>
+<li>ScadaBR<ul>
+<li>A SCADA software that connects to my OpenPLC runtime via modbus, I got it to have a web-based way of managing the PLC along with it's useful web HMI. </li>
+<li>Type: LXC</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="anisble-and-freeipa-workflow">Anisble and FreeIPA workflow</h2>
+<p>I had a problem of when I setup servers, it became quite troublesome to constantly have to manually setup IP addresses, network, update and change hostname, as I used VM clones to so I didn't have to do a whole ubuntu server install for every new VM, I could just do the install once, make a template and clone it. I realized how slow this was, this is when I learned about cloud-images! Which are amazing</p>
+<h4 id="what-are-cloud-images">What are cloud images?</h4>
+<p>Cloud images are special images of linux distros, examples being Ubuntu Server. The idea is you have a setup, you add the VM to proxmox and within the cloud-init section, you can add cool details, namely: IP addresses, hostname, a user, password for said user, DNS settings and importantly, SSH keys. </p>
+<h4 id="why-do-ssh-keys-matter">Why do SSH keys matter?</h4>
+<p>The SSH key is important as once you have that basic user setup with their password and the networking settings. you can spin up the VM, then you can passwordless SSH into the server, this is important for security and automation. </p>
+<h3 id="where-ansible-comes-in">Where Ansible comes in</h3>
+<p>The nice thing is with cloud init, it makes the basic local user, gives it sudo access via the cloud-init config, then ansible logs in with it's private key and runs the basic enroll playbook.  This adds the new server to the domain. I then run some other playbooks, one of them turns that local account into passwordless, so that the only accounts that can login is either anisble via it's ssh-key pair, or a FreeIPA domain user. I also add my own public key from my desktop user to the local user account, so i can access it myself incase both ansible and freeIPA are not working. Root is then disabled and set to nologin. </p>
+<h3 id="that-is-for-vms-what-about-lxc">That is for VMs, what about LXC?</h3>
+<p>LXCs are actually much easier! during the creation, I can setup hostname, network settings, and key pairs. Along with the root user being by default passwordless, This make securing it much easier, All I have to do is enter the details, drop the ansible public key in. wait for it to setup, then run a playbook on my ansible server, then that LXC is officially enrolled in my domain and can be updated and configured to my liking. </p>
+<p>Later I plan on improving this as I find it a bit crude and bad at times, I want to experiment with terraform so I can create many VMs / LXC without needing to touch the UI at all. That would be the end goal for my automation. To run one command and have many VMs setup, configured and hardened with barely input on my end. </p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
