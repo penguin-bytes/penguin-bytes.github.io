@@ -404,15 +404,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#anisble-and-freeipa-workflow" class="md-nav__link">
+  <a href="#ansible-and-freeipa-workflow" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Anisble and FreeIPA workflow
+        Ansible and FreeIPA workflow
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Anisble and FreeIPA workflow">
+    <nav class="md-nav" aria-label="Ansible and FreeIPA workflow">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -577,15 +577,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#anisble-and-freeipa-workflow" class="md-nav__link">
+  <a href="#ansible-and-freeipa-workflow" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Anisble and FreeIPA workflow
+        Ansible and FreeIPA workflow
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Anisble and FreeIPA workflow">
+    <nav class="md-nav" aria-label="Ansible and FreeIPA workflow">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -742,7 +742,7 @@
 <li>Type: Full VM, it needed a lot of things installed and a full VM made it easier then dealing with a LXC,</li>
 </ul>
 </li>
-<li>Anisble<ul>
+<li>Ansible<ul>
 <li>I got this to automate server configuration. I will talk about this later in more detail </li>
 <li>Type: full VM</li>
 </ul>
@@ -769,14 +769,14 @@
 </li>
 </ul>
 <hr />
-<h2 id="anisble-and-freeipa-workflow">Anisble and FreeIPA workflow</h2>
+<h2 id="ansible-and-freeipa-workflow">Ansible and FreeIPA workflow</h2>
 <p>I had a problem of when I setup servers, it became quite troublesome to constantly have to manually setup IP addresses, network, update and change hostname, as I used VM clones to so I didn't have to do a whole ubuntu server install for every new VM, I could just do the install once, make a template and clone it. I realized how slow this was, this is when I learned about cloud-images! Which are amazing</p>
 <h4 id="what-are-cloud-images">What are cloud images?</h4>
 <p>Cloud images are special images of linux distros, examples being Ubuntu Server. The idea is you have a setup, you add the VM to proxmox and within the cloud-init section, you can add cool details, namely: IP addresses, hostname, a user, password for said user, DNS settings and importantly, SSH keys. </p>
 <h4 id="why-do-ssh-keys-matter">Why do SSH keys matter?</h4>
 <p>The SSH key is important as once you have that basic user setup with their password and the networking settings. you can spin up the VM, then you can passwordless SSH into the server, this is important for security and automation. </p>
 <h3 id="where-ansible-comes-in">Where Ansible comes in</h3>
-<p>The nice thing is with cloud init, it makes the basic local user, gives it sudo access via the cloud-init config, then ansible logs in with it's private key and runs the basic enroll playbook.  This adds the new server to the domain. I then run some other playbooks, one of them turns that local account into passwordless, so that the only accounts that can login is either anisble via it's ssh-key pair, or a FreeIPA domain user. I also add my own public key from my desktop user to the local user account, so i can access it myself incase both ansible and freeIPA are not working. Root is then disabled and set to nologin. </p>
+<p>The nice thing is with cloud init, it makes the basic local user, gives it sudo access via the cloud-init config, then ansible logs in with it's private key and runs the basic enroll playbook.  This adds the new server to the domain. I then run some other playbooks, one of them turns that local account into passwordless, so that the only accounts that can login is either ansible via it's ssh-key pair, or a FreeIPA domain user. I also add my own public key from my desktop user to the local user account, so i can access it myself incase both ansible and freeIPA are not working. Root is then disabled and set to nologin. </p>
 <h3 id="that-is-for-vms-what-about-lxc">That is for VMs, what about LXC?</h3>
 <p>LXCs are actually much easier! during the creation, I can setup hostname, network settings, and key pairs. Along with the root user being by default passwordless, This make securing it much easier, All I have to do is enter the details, drop the ansible public key in. wait for it to setup, then run a playbook on my ansible server, then that LXC is officially enrolled in my domain and can be updated and configured to my liking. </p>
 <p>Later I plan on improving this as I find it a bit crude and bad at times, I want to experiment with terraform so I can create many VMs / LXC without needing to touch the UI at all. That would be the end goal for my automation. To run one command and have many VMs setup, configured and hardened with barely input on my end. </p>
